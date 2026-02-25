@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------
+   Utilities
+----------------------------------- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ----------------------------------
+   Base Theme (Light Default)
+----------------------------------- */
+@layer base {
+  :root {
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Update sidebar primary color to red/orange Foodzo branding */
+    --sidebar-primary: 0 84.2% 50.2%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 84.2% 55%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* ----------------------------------
+     Dark Theme (SOFT – NOT OVER DARK)
+  ----------------------------------- */
+  .dark {
+    --background: 210 2% 12%;
+    --foreground: 210 30% 96%;
+
+    --card: 210 2% 14%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 210 2% 14%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 210 30% 96%;
+    --primary-foreground: 222 20% 10%;
+
+    --secondary: 210 2% 18%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 210 2% 18%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 210 2% 18%;
+    --accent-foreground: 210 30% 96%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 210 30% 96%;
+
+    --border: 210 2% 20%;
+    --input: 210 2% 20%;
+    --ring: 217.2 91.2% 59.8%;
+
+    /* Sidebar now uses misty blue instead of pure black for better visual hierarchy */
+    --sidebar-background: 215 30% 22%;
+    --sidebar-foreground: 210 30% 96%;
+    /* Update dark sidebar colors to match red/orange theme */
+    --sidebar-primary: 0 84.2% 50.2%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 84.2% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 84.2% 50.2%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* ----------------------------------
+     Misty Blue Theme
+  ----------------------------------- */
+  .misty-blue {
+    --background: 210 20% 96%;
+    --foreground: 215 25% 20%;
+
+    --card: 210 22% 98%;
+    --card-foreground: 215 25% 20%;
+
+    --popover: 210 22% 98%;
+    --popover-foreground: 215 25% 20%;
+
+    --primary: 210 65% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 15% 88%;
+    --secondary-foreground: 215 25% 20%;
+
+    --muted: 210 15% 90%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 200 60% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 210 20% 82%;
+    --input: 210 20% 82%;
+    --ring: 210 65% 45%;
+  }
+
+  /* ----------------------------------
+     Green Theme
+  ----------------------------------- */
+  .green {
+    --background: 140 20% 96%;
+    --foreground: 145 25% 15%;
+
+    --card: 140 22% 98%;
+    --card-foreground: 145 25% 15%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 15% 88%;
+    --secondary-foreground: 145 25% 15%;
+
+    --muted: 140 15% 90%;
+    --muted-foreground: 145 15% 40%;
+
+    --border: 140 20% 82%;
+    --input: 140 20% 82%;
+    --ring: 142 76% 36%;
+  }
+
+  /* ----------------------------------
+     Grey Theme
+  ----------------------------------- */
+  .grey {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 15%;
+
+    --primary: 0 0% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 88%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    --border: 0 0% 82%;
+    --input: 0 0% 82%;
+    --ring: 0 0% 45%;
+  }
+
+  /* ----------------------------------
+     Global Base Styles
+  ----------------------------------- */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

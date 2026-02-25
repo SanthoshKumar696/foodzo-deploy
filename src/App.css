@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Comprehensive mobile responsiveness improvements */
+@layer base {
+  /* Ensure viewport height works correctly on mobile */
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent horizontal scroll on mobile - Critical for mobile responsiveness */
+  * {
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Better touch targets on mobile */
+  @media (max-width: 768px) {
+    button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+      padding: 0.75rem;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Prevent zoom on input focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+
+    /* Ensure proper spacing on mobile */
+    main,
+    [role="main"] {
+      overflow-x: hidden;
+    }
+  }
+
+  /* Better scrolling on mobile */
+  main,
+  [role="main"] {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  /* Ensure all scrollable containers work on mobile */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Fix viewport height on mobile (100vh issue) */
+  @supports (height: 100dvh) {
+    html,
+    body {
+      height: 100dvh;
+    }
+
+    #root {
+      min-height: 100dvh;
+    }
+  }
+
+  /* Mobile-specific fixes */
+  @media (max-width: 480px) {
+    html {
+      font-size: 14px;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ensure scrollable containers on mobile */
+    main,
+    [role="main"],
+    .flex-1,
+    [class*="overflow-y-auto"],
+    [class*="overflow-auto"] {
+      -webkit-overflow-scrolling: touch;
+      overflow-y: auto !important;
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Mobile-first responsive grid */
+  .responsive-grid {
+    @apply grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  .responsive-grid-sm {
+    @apply grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5;
+  }
+
+  /* Responsive container padding */
+  .responsive-container {
+    @apply px-4 py-3 md:px-6 md:py-4;
+  }
+
+  /* Mobile drawer safe area */
+  .safe-area-inset {
+    padding-top: max(env(safe-area-inset-top), 0.5rem);
+    padding-left: max(env(safe-area-inset-left), 0.5rem);
+    padding-right: max(env(safe-area-inset-right), 0.5rem);
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+
+  /* Mobile scrolling improvements for nested content */
+  .mobile-scroll-container {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Ensure scroll performance on mobile devices */
+  @media (max-width: 768px) {
+    .overflow-y-auto {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* Fix scroll issues in nested containers */
+    .flex-1 {
+      min-height: 0;
+      min-width: 0;
+    }
+
+    /* Prevent content shift during scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Better touch scrolling for long lists */
+    ul, ol, div[role="listbox"] {
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Smooth scrolling for sidebar/dropdown menus on mobile */
+  [role="dialog"],
+  .popover,
+  .dropdown-menu,
+  .sidebar {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+
+  /* Added sidebar color tokens for proper theme support */
+  :root {
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 210 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 88%;
+    --sidebar-accent-foreground: 222.2 84% 4.9%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+  }
+
+  .dark {
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 65% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+  }
+
+  /* Added Misty Blue theme with professional blue-gray tones */
+  .misty-blue {
+    --background: 210 20% 96%;
+    --foreground: 215 25% 20%;
+    --card: 210 22% 98%;
+    --card-foreground: 215 25% 20%;
+    --popover: 210 22% 98%;
+    --popover-foreground: 215 25% 20%;
+    --primary: 210 65% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 15% 88%;
+    --secondary-foreground: 215 25% 20%;
+    --muted: 210 15% 90%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 200 60% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 82%;
+    --input: 210 20% 82%;
+    --ring: 210 65% 45%;
+    --radius: 0.5rem;
+  }
+
+  /* Added Grey theme with sophisticated charcoal/slate tones */
+  .grey {
+    --background: 215 15% 15%;
+    --foreground: 210 20% 98%;
+    --card: 215 15% 18%;
+    --card-foreground: 210 20% 98%;
+    --popover: 215 15% 18%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 10% 60%;
+    --primary-foreground: 215 15% 10%;
+    --secondary: 215 15% 25%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 15% 22%;
+    --muted-foreground: 215 10% 65%;
+    --accent: 215 15% 30%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 15% 25%;
+    --input: 215 15% 25%;
+    --ring: 215 10% 70%;
+    --radius: 0.5rem;
+  }
+
+  /* Added Green theme with professional emerald/forest tones */
+  .green {
+    --background: 160 30% 12%;
+    --foreground: 160 20% 98%;
+    --card: 160 30% 15%;
+    --card-foreground: 160 20% 98%;
+    --popover: 160 30% 15%;
+    --popover-foreground: 160 20% 98%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 160 20% 98%;
+    --secondary: 160 20% 25%;
+    --secondary-foreground: 160 20% 98%;
+    --muted: 160 20% 20%;
+    --muted-foreground: 160 10% 65%;
+    --accent: 160 60% 45%;
+    --accent-foreground: 160 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 160 20% 98%;
+    --border: 160 20% 25%;
+    --input: 160 20% 25%;
+    --ring: 160 84% 39%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added comprehensive date input styling for dark theme calendar icon visibility */
+@layer components {
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    color-scheme: light dark;
+  }
+
+  /* Light theme - standard styling */
+  input[type="date"]::before,
+  input[type="time"]::before,
+  input[type="datetime-local"]::before {
+    content: attr(placeholder);
+  }
+
+  /* Ensure calendar icon is visible in dark theme */
+  .dark input[type="date"],
+  .dark input[type="time"],
+  .dark input[type="datetime-local"] {
+    background-color: hsl(var(--input));
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+  }
+
+  /* Force calendar icon color in dark theme */
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.2);
+    cursor: pointer;
+  }
+
+  .dark input[type="time"]::-webkit-calendar-picker-indicator,
+  .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.2);
+    cursor: pointer;
+  }
+
+  /* Firefox support for calendar icon in dark theme */
+  .dark input[type="date"],
+  .dark input[type="time"],
+  .dark input[type="datetime-local"] {
+    accent-color: hsl(var(--primary));
+  }
+}
